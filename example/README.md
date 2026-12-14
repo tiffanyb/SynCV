@@ -11,7 +11,7 @@ Compare each source with its marked copy. These are synthetic records with hand-
 
 ## Reproduce the results
 
-After the [environment setup](../README.md#try-a-fictional-cv), run these commands from the repository root with a fresh output directory.
+After the [environment setup](../README.md#1-set-up-the-project), run these commands from the repository root with a fresh output directory.
 
 ```sh
 .venv/bin/python main.py highlight example/pdf example/json demo-run
