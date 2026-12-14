@@ -7,7 +7,13 @@
 - **Export counts** to CSV for total, first-author, top-tier, security and journal publications.
 - **Publish to Google Sheets** with one row per candidate, including venue counts, career history, funding and Google Scholar data.
 
-[See two annotated CVs and try the offline example](example/README.md) · [Skip to the agent prompt](#agent-prompt)
+[Try the offline example without an API key](example/README.md)
+
+## Agent prompt
+
+```text
+Follow AGENTS.md to run the two fictional CVs from scratch, using paid Claude Sonnet 4.6 calls and Google Scholar, then publish to my private demo sheet, verify both rows and return the results.
+```
 
 ## Manual setup and walkthrough
 
@@ -34,16 +40,14 @@ cp example/pdf/mira_vale.pdf example/pdf/theo_finch.pdf "$RUN/pdf/"
 ls "$RUN/pdf"
 ```
 
-### 2. Enter your API keys
+### 2. Enter your Anthropic API key
 
-[Anthropic](https://console.anthropic.com/settings/keys) extracts publications and counts venues. [OpenAI](https://platform.openai.com/api-keys) extracts career and funding details. Both receive CV text. These prompts hide your keys.
+Claude Sonnet 4.6 (`claude-sonnet-4-6`) handles publication extraction, career and funding details, and venue counts. It receives the CV text. Use one [Anthropic key](https://console.anthropic.com/settings/keys) for all AI calls. Google Sheets uses separate credentials in step 5.
 
 ```bash
 read -rsp 'Anthropic API key: ' ANTHROPIC_API_KEY
 echo
-read -rsp 'OpenAI API key: ' OPENAI_API_KEY
-echo
-export ANTHROPIC_API_KEY OPENAI_API_KEY
+export ANTHROPIC_API_KEY
 ```
 
 ### 3. Extract publications
@@ -106,36 +110,9 @@ Run each command once. Before retrying, check column A and skip any candidate al
 .venv/bin/python report.py "$RUN/pdf/theo_finch.pdf" "$RUN/json" --allow-network --append
 ```
 
-Check for Mira and Theo in rows 2 and 3, with **4** and **3** papers in column I. The report searches Google Scholar by name. Disregard any matches for these fictional candidates.
+Check for Mira and Theo in rows 2 and 3, with **4** and **3** papers in column I. The report searches Google Scholar by name. Disregard any matches for these fictional candidates. Theo’s faculty start year should be blank because his CV only gives his graduation year.
 
 ```bash
-unset ANTHROPIC_API_KEY OPENAI_API_KEY GOOGLE_APPLICATION_CREDENTIALS SYNCV_SHEET_ID SYNCV_RANGE
+unset ANTHROPIC_API_KEY GOOGLE_APPLICATION_CREDENTIALS SYNCV_SHEET_ID SYNCV_RANGE
 printf 'Local results: %s\n' "$RUN"
-```
-
-## Agent prompt
-
-Open SynCV in your coding agent and paste the prompt below. It authorizes paid calls and writes to the designated demo sheet.
-
-```text
-Read README.md and AGENTS.md. Set up and run SynCV end to end for the
-two fictional CVs in example/pdf. Create an isolated Python environment,
-install dependencies and use a fresh output directory outside Git.
-
-Use credentials from the environment. If any are missing, guide me
-through configuring them privately. Never ask me to paste secrets into
-chat. Help me connect a private demo spreadsheet and set up its Review
-tab with the README headers. Confirm the destination if it is unclear.
-
-I authorize paid Anthropic and OpenAI calls and Google Scholar searches
-for these two CVs only. Extract publications from the original PDFs
-without using the bundled JSON. Generate highlighted PDFs and counts.csv.
-Check the results against the CVs and flag discrepancies.
-
-I authorize adding headers to an empty Review tab and appending one
-report per candidate to that demo tab only. Verify the headers, skip
-existing names and never overwrite data. Read back the published rows.
-
-Return links or paths to the JSON files, marked PDFs, CSV and sheet.
-Summarize each candidate’s counts and report any incomplete steps.
 ```

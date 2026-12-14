@@ -1,5 +1,7 @@
 """Generate a fictional CV and validate annotations without external services."""
 import json
+import os
+from unittest.mock import MagicMock, patch
 from pathlib import Path
 import subprocess
 import sys
@@ -33,6 +35,34 @@ def demo(root):
 
 
 class OfflineTest(unittest.TestCase):
+    @patch.dict(os.environ, {}, clear=True)
+    def test_claude_defaults_and_missing_year(self):
+        from cv import CV, CandidateCareer, CandidatePublication
+
+        base = CLI.parent / "example"
+        cv = CV(str(base / "pdf/theo_finch.pdf"))
+        publications = CandidatePublication.model_validate_json(
+            (base / "json/theo_finch.json").read_bytes())
+        career = CandidateCareer(name=publications.name, email=publications.email,
+                                 job="faculty", year=None, funding="N/A")
+        sdk = MagicMock()
+        client = sdk.Anthropic.return_value
+        parse = client.beta.messages.parse
+        parse.return_value.parsed_output = publications
+        client.messages.create.return_value.content = [MagicMock(text="0")]
+        with patch.dict(sys.modules, {"anthropic": sdk}):
+            cv.extract_publication()
+            parse.return_value.parsed_output = career
+            cv.extract_personal_information()
+            for venue in ("CCS", "USENIX", "NDSS", "Oakland", "Crypto", "EuroCrypt"):
+                cv.count_venue(venue)
+        self.assertEqual([c.kwargs["output_format"] for c in parse.call_args_list],
+                         [CandidatePublication, CandidateCareer])
+        for call in parse.call_args_list + client.messages.create.call_args_list:
+            self.assertEqual(call.kwargs["model"], "claude-sonnet-4-6")
+        cv.url, cv.citation, cv.citation_validate = "", 0, True
+        self.assertEqual(cv.synthesize()[3:5], ["", ""])
+
     def test_examples(self):
         base = CLI.parent / "example"
         with tempfile.TemporaryDirectory() as folder:
