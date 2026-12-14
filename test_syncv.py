@@ -33,6 +33,20 @@ def demo(root):
 
 
 class OfflineTest(unittest.TestCase):
+    def test_examples(self):
+        base = CLI.parent / "example"
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            subprocess.run([sys.executable, str(CLI), "highlight", base / "pdf",
+                            base / "json", out], check=True)
+            for stem, count in [("mira_vale", 8), ("theo_finch", 6)]:
+                with fitz.open(out / (stem + "_highlighted.pdf")) as doc:
+                    self.assertEqual(len(doc), 1)
+                    self.assertEqual(sum(1 for page in doc for a in page.annots()), count)
+            subprocess.run([sys.executable, CLI.with_name("counts.py"), base / "json",
+                            out / "counts.csv"], check=True)
+            self.assertEqual((out / "counts.csv").read_text(), (base / "counts.csv").read_text())
+
     def test_demo(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

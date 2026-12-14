@@ -7,3 +7,17 @@
 !/report.py
 !/test_syncv.py
 !/requirements*.txt
+
+!/counts.py
+!/example/
+!/example/README.md
+!/example/counts.csv
+!/example/pdf/
+!/example/json/
+!/example/highlighted/
+!/example/pdf/mira_vale.pdf
+!/example/json/mira_vale.json
+!/example/highlighted/mira_vale_highlighted.pdf
+!/example/pdf/theo_finch.pdf
+!/example/json/theo_finch.json
+!/example/highlighted/theo_finch_highlighted.pdf

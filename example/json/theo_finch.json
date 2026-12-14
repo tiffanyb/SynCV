@@ -1,0 +1,58 @@
+{
+  "name": "Theo Finch",
+  "email": "theo_finch@example.org",
+  "publications": [
+    {
+      "authors": [
+        "Theo Finch",
+        "Alex Sample"
+      ],
+      "title": "Tactile Cues for Shared Whiteboards",
+      "venue": "UIST",
+      "venue_type": "conference",
+      "is_first_author": true,
+      "is_top_tier_venue": true,
+      "is_top_tier_security_conference": false,
+      "is_csrankings": true
+    },
+    {
+      "authors": [
+        "Alex Sample",
+        "Theo Finch"
+      ],
+      "title": "How Teams Describe a Sketch",
+      "venue": "Journal of Example Design",
+      "venue_type": "journal",
+      "is_first_author": false,
+      "is_top_tier_venue": false,
+      "is_top_tier_security_conference": false,
+      "is_csrankings": false
+    },
+    {
+      "authors": [
+        "Alex Sample",
+        "Theo Finch"
+      ],
+      "title": "A Shared Vocabulary for Haptic Maps",
+      "venue": "Workshop on Fictional Interfaces",
+      "venue_type": "conference",
+      "is_first_author": false,
+      "is_top_tier_venue": false,
+      "is_top_tier_security_conference": false,
+      "is_csrankings": false
+    }
+  ],
+  "top_tier": 1,
+  "top_tier_security": 0,
+  "first_author": 1,
+  "top_first_author": 1,
+  "top_first_author_security": 0,
+  "top_csrankings": 1,
+  "top_journal": 0,
+  "total_pub": 3,
+  "venues": [
+    "UIST",
+    "Journal of Example Design",
+    "Workshop on Fictional Interfaces"
+  ]
+}

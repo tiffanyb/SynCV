@@ -4,6 +4,36 @@ Mark publication titles and venues on copies of academic CVs. Start with a folde
 
 **Running an agent?** Give it [AGENTS.md](AGENTS.md) and the paths to your private data. The demo needs no API key.
 
+## Features
+
+[See two fictional CVs before and after highlighting](example/) and [compare their publication counts](example/counts.csv).
+
+| Task | How it works | Credentials |
+|---|---|---|
+| Highlight a PDF or folder | `main.py highlight` marks titles by authorship and venues by tier | None |
+| Count publications | `counts.py` exports total, top-tier, first-author, joint, security and journal counts to CSV | None |
+| Extract full JSON | `main.py extract` sends searchable CV text to Claude and caches the result | Anthropic |
+| Preview the extended report | `report.py --allow-network` adds career, funding, Scholar, security and crypto venue information | OpenAI and Anthropic |
+| Append a single candidate to Google Sheets | Add `--append` to the extended report after checking the sheet and row | Both API keys and a Google service account |
+
+## API keys and privacy
+
+Each user supplies their own credentials. The SDKs read `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` from the process environment. SynCV has no built-in keys and does not automatically load a .env file. Prefer a secret manager. For an interactive Bash session you can use a hidden prompt for Claude extraction.
+
+```bash
+read -rs -p 'Anthropic API key: ' ANTHROPIC_API_KEY
+echo
+export ANTHROPIC_API_KEY
+# Run the authorized extraction in this shell, then clear the variable.
+unset ANTHROPIC_API_KEY
+```
+
+For the extended report, supply both keys in the same shell while it runs. Keep Google credentials outside the checkout. Only the Sheets append step reads the service account file. Never put keys in prompts, command arguments, commits or shared logs. Generated JSON and CSV may contain personal data.
+
+## Offline publication counts
+
+After installation, run `.venv/bin/python counts.py example/json counts.csv` or replace the input path with a directory of full SynCV records. Open the new file in Excel or import it into Sheets. The command refuses to overwrite files. It recomputes totals from publication flags, independent of how many text matches appear in the PDF. The minimal highlighting schema lacks the fields needed for this export. Duplicate records are counted separately.
+
 ## Try a fictional CV
 
 Use Python 3.10 (tested) in a dedicated virtual environment. From a macOS or Linux shell run
@@ -81,7 +111,7 @@ Existing valid caches are reused. The full schema lives in `cv.py` under `Candid
 - Exit 0 means the CLI finished, including any skips. Exit 1 indicates per-file failures. Exit 2 means an argument or setup problem. Logs may contain filenames. Keep them private.
 - Missing JSON or ValidationError means you should check the stem, JSON syntax, required fields and boolean types. A truncated API response may require a smaller document or manual JSON.
 - For a scanned document, create a searchable copy with approved local OCR first. For encrypted or damaged PDFs, supply an accessible copy.
-- Each unique venue is searched across all pages. Its first flag wins. Titles are marked on the first matching page. Short names may match unrelated text. Line breaks, ligatures and spelling differences can cause misses. Check a sample visually. The annotation count includes existing highlights and rectangles and can exceed the number of publications.
+- Each unique venue is searched across all pages. Its first flag wins. Titles are marked on the first matching page. Short names may match unrelated text, e.g. CHI inside TEACHING. Line breaks, ligatures and spelling differences can cause misses. Check a sample visually. The annotation count includes existing highlights and rectangles and can exceed the number of publications.
 - For SDK errors, check credentials, account access, model availability and structured-output support. Avoid retrying an entire batch until one file succeeds.
 
 ## Optional legacy spreadsheet report

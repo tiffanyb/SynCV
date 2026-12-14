@@ -1,0 +1,72 @@
+{
+  "name": "Mira Vale",
+  "email": "mira_vale@example.org",
+  "publications": [
+    {
+      "authors": [
+        "Mira Vale",
+        "Alex Sample"
+      ],
+      "title": "A Field Guide to Intermittent Links",
+      "venue": "NSDI",
+      "venue_type": "conference",
+      "is_first_author": true,
+      "is_top_tier_venue": true,
+      "is_top_tier_security_conference": false,
+      "is_csrankings": true
+    },
+    {
+      "authors": [
+        "Alex Sample",
+        "Mira Vale"
+      ],
+      "title": "Quiet Failures in Shared Storage",
+      "venue": "USENIX Security",
+      "venue_type": "conference",
+      "is_first_author": false,
+      "is_top_tier_venue": true,
+      "is_top_tier_security_conference": true,
+      "is_csrankings": true
+    },
+    {
+      "authors": [
+        "Mira Vale",
+        "Alex Sample"
+      ],
+      "title": "Simulating a Week of Packet Loss",
+      "venue": "Workshop on Example Networks",
+      "venue_type": "conference",
+      "is_first_author": true,
+      "is_top_tier_venue": false,
+      "is_top_tier_security_conference": false,
+      "is_csrankings": false
+    },
+    {
+      "authors": [
+        "Alex Sample",
+        "Mira Vale"
+      ],
+      "title": "A Classroom Cluster in a Box",
+      "venue": "Journal of Illustrative Systems",
+      "venue_type": "journal",
+      "is_first_author": false,
+      "is_top_tier_venue": false,
+      "is_top_tier_security_conference": false,
+      "is_csrankings": false
+    }
+  ],
+  "top_tier": 2,
+  "top_tier_security": 1,
+  "first_author": 2,
+  "top_first_author": 1,
+  "top_first_author_security": 0,
+  "top_csrankings": 2,
+  "top_journal": 0,
+  "total_pub": 4,
+  "venues": [
+    "NSDI",
+    "USENIX Security",
+    "Workshop on Example Networks",
+    "Journal of Illustrative Systems"
+  ]
+}
