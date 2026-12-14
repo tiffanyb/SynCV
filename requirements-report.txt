@@ -1,0 +1,7 @@
+-r requirements-extract.txt
+openai==1.57.4
+scholarly==1.7.11
+google-api-python-client==2.156.0
+google-auth==2.37.0
+bibtexparser==1.4.3
+httpx==0.27.2

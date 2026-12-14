@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/*.md
+!/main.py
+!/cv.py
+!/csranking.py
+!/report.py
+!/test_syncv.py
+!/requirements*.txt
